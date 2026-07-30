@@ -1,31 +1,27 @@
-import api from './api'
-import type { AxiosResponse } from 'axios'
+// 🧪  Mock data fallback – real API calls are bypassed until the backend is ready.
+import {
+  getCurrentWeather as mockGetCurrent,
+  getWeatherHistory as mockGetHistory,
+} from './weather-mock'
 import type { WeatherLog } from '../types/weather'
 
 /**
- * Fetch the current weather reading.
+ * Fetch the current weather reading from the mock source.
  * @returns a single WeatherLog object (the most recent entry)
  */
 export async function getCurrentWeather(): Promise<WeatherLog> {
-  const response: AxiosResponse<WeatherLog> = await api.get('/weather/current')
-  return response.data
+  return mockGetCurrent()
 }
 
 /**
- * Fetch weather history, optionally filtered by date range.
- * Backend expects `start_date` and `end_date` query params in YYYY-MM-DD format.
+ * Fetch weather history from the mock source.
+ * Date filters are currently ignored so the chart always has dummy data.
  *
- * @param startDate  inclusive start date (ISO string)
- * @param endDate    inclusive end date (ISO string)
  * @returns list of WeatherLog objects ordered by timestamp descending
  */
 export async function getWeatherHistory(
-  startDate?: string,
-  endDate?: string,
+  _startDate?: string,
+  _endDate?: string,
 ): Promise<WeatherLog[]> {
-  const params: Record<string, string> = {}
-  if (startDate) params.start_date = startDate
-  if (endDate) params.end_date = endDate
-  const response: AxiosResponse<WeatherLog[]> = await api.get('/weather/history', { params })
-  return response.data
+  return mockGetHistory()
 }
