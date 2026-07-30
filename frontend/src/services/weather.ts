@@ -1,6 +1,6 @@
-import api from '@/services/api'
+import api from './api'
 import type { AxiosResponse } from 'axios'
-import type { WeatherLog } from '@/types/weather'
+import type { WeatherLog } from '../types/weather'
 
 /**
  * Fetch the current weather reading.

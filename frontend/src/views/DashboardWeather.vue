@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import Swal from 'sweetalert2'
-import type { WeatherLog } from '@/types/weather'
-import { getCurrentWeather, getWeatherHistory } from '@/services/weather'
+import type { WeatherLog } from '../types/weather'
+import { getCurrentWeather, getWeatherHistory } from '../services/weather'
 import ApexChart from 'vue3-apexcharts'
 
 // ---------- state ----------

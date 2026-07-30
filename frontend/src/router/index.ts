@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import DashboardWeather from '@/views/DashboardWeather.vue'
+import DashboardWeather from '../views/DashboardWeather.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
