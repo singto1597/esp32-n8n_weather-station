@@ -38,20 +38,37 @@ async def get_pool() -> asyncpg.Pool:
     return _pool
 
 '''
-CREATE DATABASE iot_db;
-
--- หลังจากเข้าฐานข้อมูล weather แล้ว ให้รัน:
+-- 2. สร้างตารางเก็บข้อมูลดิบ (เพิ่ม aqi และ heat_index)
 CREATE TABLE weather_logs (
     ts TIMESTAMP NOT NULL,
     site TEXT NOT NULL,
-    temp NUMERIC NOT NULL,
-    hum NUMERIC NOT NULL,
-    aqi INTEGER NOT NULL,
-    heat_index NUMERIC NOT NULL,
+    temp NUMERIC,
+    hum NUMERIC,
+    aqi NUMERIC,             -- อนุญาตให้เป็น NULL ได้ เผื่อ API ของ IQAir ล่ม
+    heat_index NUMERIC,      -- อนุญาตให้เป็น NULL ได้
     status_detail TEXT NOT NULL
 );
 
--- สร้าง Index เพื่อให้ดึงข้อมูลย้อนหลังได้เร็วขึ้น
+-- สร้าง Index เพื่อให้ดึงข้อมูลย้อนหลังและทำกราฟได้เร็วๆ
 CREATE INDEX idx_weather_logs_ts ON weather_logs(ts DESC);
 
+-- 3. สร้างตารางเก็บข้อมูลสรุปรายวัน (รองรับค่าเฉลี่ย AQI และ Heat Index สูงสุด)
+CREATE TABLE daily_summaries (
+    summary_date DATE NOT NULL,
+    site TEXT NOT NULL,
+    total_rows INTEGER,
+    temp_min NUMERIC,
+    temp_avg NUMERIC,
+    temp_max NUMERIC,
+    hum_min NUMERIC,
+    hum_avg NUMERIC,
+    hum_max NUMERIC,
+    aqi_avg NUMERIC,         -- เก็บค่าฝุ่นเฉลี่ยของวันนั้น
+    heat_index_max NUMERIC,  -- เก็บดัชนีความร้อนสูงสุดที่เจอในวันนั้น
+    count_high INTEGER,
+    count_low INTEGER,
+    count_recovery INTEGER,
+    count_normal INTEGER,
+    PRIMARY KEY (summary_date, site)
+);
 '''

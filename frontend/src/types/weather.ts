@@ -1,9 +1,9 @@
 export interface WeatherLog {
-  ts: string           // ISO-8601 datetime string from backend
-  site: string
-  temp: number
-  hum: number
-  aqi: number
-  heat_index: number
+  ts: string
+  station_id: string
+  temp: number | null
+  hum: number | null
+  aqi: number | null
+  heat_index: number | null
   status_detail: string
 }

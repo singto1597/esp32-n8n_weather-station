@@ -4,11 +4,11 @@ from typing import Optional
 
 class WeatherLogResponse(BaseModel):
     ts: datetime
-    site: str
-    temp: float
-    hum: float
-    aqi: int
-    heat_index: float
+    station_id: str
+    temp: Optional[float]
+    hum: Optional[float]
+    aqi: Optional[float]
+    heat_index: Optional[float]
     status_detail: str
 
 class WeatherHistoryQuery(BaseModel):
