@@ -11,6 +11,9 @@ services:
       - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
+    networks:
+      - default
+      - db_network
 
   frontend:
     build:
@@ -24,5 +27,8 @@ services:
     ports:
       - "8080:80"
 
-volumes:
-  pgdata:
+networks:
+  default:
+  db_network:
+    external: true
+    name: postgresql_default
