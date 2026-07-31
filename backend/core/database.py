@@ -1,9 +1,11 @@
 import os
 from typing import Optional
 import asyncpg
+from dotenv import load_dotenv
 
 _pool: Optional[asyncpg.Pool] = None
 
+load_dotenv()
 
 def _get_dsn() -> str:
     """Build a PostgreSQL DSN from environment variables."""
