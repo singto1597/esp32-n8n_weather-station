@@ -26,7 +26,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(weather_router)
+app.include_router(weather_router, prefix="/api")
 
 
 if __name__ == "__main__":

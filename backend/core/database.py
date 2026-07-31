@@ -36,3 +36,22 @@ async def get_pool() -> asyncpg.Pool:
     """FastAPI dependency: returns the global asyncpg Pool (must be initialised)."""
     assert _pool is not None, "Database pool not initialised – did you forget the lifespan?"
     return _pool
+
+'''
+CREATE DATABASE iot_db;
+
+-- หลังจากเข้าฐานข้อมูล weather แล้ว ให้รัน:
+CREATE TABLE weather_logs (
+    ts TIMESTAMP NOT NULL,
+    site TEXT NOT NULL,
+    temp NUMERIC NOT NULL,
+    hum NUMERIC NOT NULL,
+    aqi INTEGER NOT NULL,
+    heat_index NUMERIC NOT NULL,
+    status_detail TEXT NOT NULL
+);
+
+-- สร้าง Index เพื่อให้ดึงข้อมูลย้อนหลังได้เร็วขึ้น
+CREATE INDEX idx_weather_logs_ts ON weather_logs(ts DESC);
+
+'''
